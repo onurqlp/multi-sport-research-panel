@@ -11,6 +11,7 @@
   <script src="app.js" defer></script>
   <script src="operations.js" defer></script>
   <script src="monitor.js" defer></script>
+  <script src="today.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Ana içeriğe geç</a>
@@ -21,7 +22,7 @@
         <span><strong>MULTI-SPORT INTELLIGENCE</strong><small>Operasyon paneli</small></span>
       </a>
       <nav aria-label="Sayfa bölümleri">
-        <a href="#operasyon">Ana panel</a><a href="#karsilastirma">Model raporu</a>
+        <a href="#bugun">Bugün</a><a href="#operasyon">Arşiv</a><a href="#karsilastirma">Model raporu</a>
         <a href="#yontem">Yöntem</a>
         <a href="#kaynak">Kaynak</a>
       </nav>
@@ -29,8 +30,15 @@
   </header>
 
   <main id="main">
+    <section class="shell today" id="bugun" aria-labelledby="today-title">
+      <div class="ops-header"><div><p class="eyebrow">GÜNCEL FİKSTÜR · MODEL MOTORU</p><h1 id="today-title">Bugünün maçları</h1><p class="ops-sub">Doğrulanmış fikstür ve hesaplanan sportif sonuç olasılıkları.</p></div><button class="button subtle" type="button" id="today-refresh">Yenile</button></div>
+      <div class="ops-toolbar today-controls"><label>Spor<select id="today-sport"><option value="football">Futbol</option><option value="basketball">Basketbol</option><option value="tennis">Tenis</option></select></label><label>Lig<select id="today-league"><option value="">Tüm ligler</option><option>Bundesliga</option><option>2. Bundesliga</option><option>Premier League</option></select></label></div>
+      <div class="ops-notice"><strong id="today-status" role="status" aria-live="polite">Veri okunuyor…</strong><span>Son hesaplama (TSİ): <span id="today-updated">—</span>. Saatler Türkiye saati. Başlama saati geçmiş kayıtlar güncel tahmin olarak sunulmaz.</span></div>
+      <div id="today-list" class="today-list"></div>
+      <p class="today-note">Data from <a href="https://www.openligadb.de/">OpenLigaDB</a>, licensed under <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>. <a href="https://raw.githubusercontent.com/onurqlp/multi-sport-research-panel/main/today.json">Açık veri çıktısı ve kaynaklar</a>. Tahminler yalnızca geçmiş sonuç modeline dayanır; sakatlık ve kadro bilgisi kullanılmaz.</p>
+    </section>
     <section class="shell ops" id="operasyon" aria-labelledby="page-title">
-      <div class="ops-header"><div><p class="eyebrow" id="top">MULTI-SPORT INTELLIGENCE · OPERASYON</p><h1 id="page-title">Maç analiz merkezi</h1><p class="ops-sub">Spor, lig ve tarih seç. Maç detayını açarak motorun hesapladığı tarihsel olasılık dağılımlarını incele.</p></div><a class="button subtle" href="#karsilastirma">Model raporu</a></div>
+      <div class="ops-header"><div><p class="eyebrow" id="top">MULTI-SPORT INTELLIGENCE · OPERASYON</p><h2 id="page-title">Geçmiş maç analizleri</h2><p class="ops-sub">Spor, lig ve tarih seç. Maç detayını açarak motorun hesapladığı tarihsel olasılık dağılımlarını incele.</p></div><a class="button subtle" href="#karsilastirma">Model raporu</a></div>
       <div class="ops-grid">
         <article><span>Son çalışma</span><strong id="run-status">—</strong><small id="run-date">—</small></article>
         <article><span>İşlenen maç</span><strong id="run-matches">—</strong><small>Son arşiv döneminde</small></article>

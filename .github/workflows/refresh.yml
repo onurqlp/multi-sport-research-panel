@@ -1,0 +1,27 @@
+name: Refresh daily sports research snapshot
+on:
+  schedule:
+    - cron: '15 8 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: daily-sports-snapshot
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Generate verified sporting outcome snapshot
+        run: python3 refresh_today.py
+      - name: Validate snapshot and publish only JSON
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -c "import json; d=json.load(open('today.json')); assert d['license']=='ODbL-1.0'; assert all(m['probabilities'] is None or all(abs(sum(p)-1)<1e-6 for p in m['probabilities'].values()) for m in d['matches'])"
+          git add -- today.json
+          if git diff --cached --quiet; then exit 0; fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Refresh daily public sports research snapshot'
+          git push origin HEAD:main
