@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#081b2a">
+  <meta name="description" content="Üç futbol ligi için geçmişe dönük model ölçümlerini açıklayan, herkese açık eğitim panosu.">
+  <title>Futbol Araştırma Panosu | Geçmişe Dönük Model Ölçümleri</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="data.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Ana içeriğe geç</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="#top" aria-label="Futbol Araştırma Panosu, sayfa başı">
+        <span class="brand-mark" aria-hidden="true">◈</span>
+        <span><strong>FUTBOL / ARAŞTIRMA</strong><small>Kamuya açık eğitim panosu</small></span>
+      </a>
+      <nav aria-label="Sayfa bölümleri">
+        <a href="#karsilastirma">Karşılaştırma</a>
+        <a href="#yontem">Yöntem</a>
+        <a href="#kaynak">Kaynak</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero shell" id="top" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> FOOTBALL_RESEARCH_ONLY · TARİHSEL İNCELEME</p>
+        <h1 id="page-title">Futbolda model başarısı,<br><em>veriyle ve bağlamıyla.</em></h1>
+        <p class="lead">Üç ligde, altı geçmiş dönem penceresinde üç basit yaklaşımın sonuçlarını inceleyin. Gösterilen değerler tamamlanmış karşılaşmaların toplulaştırılmış değerlendirmeleridir.</p>
+        <div class="hero-links"><a class="button primary" href="#karsilastirma">Verileri incele <span aria-hidden="true">↗</span></a><a class="button subtle" href="#yontem">Ölçümleri öğren</a></div>
+      </div>
+      <aside class="hero-note" aria-label="Verinin kapsamı">
+        <span class="note-icon" aria-hidden="true">↗</span>
+        <p class="note-kicker">ARAŞTIRMA KAPSAMI</p>
+        <strong>Geçmiş sonuçlar,<br>güncel öngörü değil.</strong>
+        <p>2026/27 görünümü 20 Eylül 2026 tarihinde biter. Sonraki maçları veya bugün için bir olasılığı göstermez.</p>
+      </aside>
+    </section>
+
+    <section class="shell summary" aria-label="Veri özeti">
+      <div class="stat"><span class="stat-number">3</span><span class="stat-label">Futbol ligi</span></div>
+      <div class="stat"><span class="stat-number">6</span><span class="stat-label">Geçmiş dönem penceresi</span></div>
+      <div class="stat"><span class="stat-number">1.221</span><span class="stat-label">Değerlendirilen karşılaşma</span></div>
+      <div class="stat"><span class="stat-number">233</span><span class="stat-label">Kesim öncesi final skoru eksik</span></div>
+    </section>
+
+    <section class="shell freshness" aria-labelledby="freshness-title">
+      <div class="freshness-icon" aria-hidden="true">!</div>
+      <div><h2 id="freshness-title">Veri güncelliği ve eksikler</h2><p>2026/27 sonuç görünümü <strong>20 Eylül 2026</strong> tarihinde sonlanır; kaynak kesim kaydı 5 Aralık 2026’dır. Bu dönemde kesim öncesi <strong>233</strong> karşılaşmanın final skoru yoktu. Bu 233 eksik kayıt 1.221 değerlendirilmiş maçın içinde değildir; 20 Eylül sonrasına ait tamamlanmış sonuç bu arşivde yoktur. Eksiklerin etkisi bilinmiyor.</p></div>
+    </section>
+
+    <section class="shell explorer" id="karsilastirma" aria-labelledby="explorer-title">
+      <div class="section-heading"><div><p class="eyebrow">01 / VERİYİ KEŞFET</p><h2 id="explorer-title">Model karşılaştırması</h2><p>Seçimler grafiği ve tablodaki vurguyu birlikte günceller.</p></div><span class="section-tag">Geçmişe dönük · 3 sonuç sınıfı</span></div>
+      <div class="dashboard">
+        <form class="controls" aria-label="Grafik filtreleri">
+          <div class="control"><label for="league">Lig</label><select id="league" name="league"><option value="football:de-bundesliga">Bundesliga</option><option value="football:eng-premier-league">Premier League</option><option value="football:es-la-liga">La Liga</option></select></div>
+          <div class="control"><label for="season">Dönem</label><select id="season" name="season"><option value="2025-26">2025/26</option><option value="2026-27">2026/27 (kısmi)</option></select></div>
+          <div class="control"><label for="metric">Ölçüm</label><select id="metric" name="metric"><option value="brier">Brier puanı</option><option value="log_loss">Log kaybı</option><option value="accuracy">Doğruluk</option><option value="top_ece">Üst sınıf ECE</option></select></div>
+        </form>
+        <div class="dashboard-body">
+          <div class="chart-panel">
+            <div class="panel-title"><div><p class="overline">SEÇİLİ PENCERE</p><h3 id="chart-title">Bundesliga · 2025/26</h3></div><span id="sample-chip" class="sample-chip">306 karşılaşma</span></div>
+            <p id="small-sample" class="small-sample" role="status" hidden></p><p id="metric-description" class="metric-description">Brier puanı · düşük değer daha iyidir.</p>
+            <div id="chart" class="chart" role="img" aria-label="Grafik yükleniyor"></div>
+            <p id="chart-note" class="chart-note"></p>
+          </div>
+          <aside class="reading-panel" aria-labelledby="reading-title">
+            <span class="reading-symbol" aria-hidden="true">◎</span>
+            <p class="overline">NASIL OKUNUR?</p>
+            <h3 id="reading-title">Tek sayı, tam hikâye değil.</h3>
+            <p>Her çubuk aynı lig ve dönemde bir modelin ortalama ölçümünü gösterir. Karşılaşma sayısı ve eksik final skorları sonucu yorumlarken önemlidir.</p>
+            <div class="reading-rule"></div>
+            <p id="reading-dynamic" class="reading-dynamic"></p>
+          </aside>
+        </div>
+      </div>
+
+      <div class="table-section" aria-labelledby="table-title">
+        <div class="table-heading"><div><p class="eyebrow">TÜM PENCERELER</p><h3 id="table-title">Altı dönemin tamamı</h3></div><p id="table-caption-text">Seçili ölçüm: Brier puanı. Düşük değer daha iyidir.</p></div>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Yatay kaydırılabilir model ölçüm tablosu"><table><caption id="dynamic-caption" class="sr-only">Altı geçmiş dönem penceresinde üç modelin seçili ölçüm sonuçları</caption><thead><tr><th scope="col">Lig</th><th scope="col">Dönem</th><th scope="col" class="numeric">Karşılaşma</th><th scope="col" class="numeric">Sıklık</th><th scope="col" class="numeric">Elo</th><th scope="col" class="numeric">Poisson</th></tr></thead><tbody id="results-body"></tbody></table></div>
+        <p class="table-foot">Dar ekranlarda tabloyu yatay kaydırabilirsiniz. Vurgulu satır, grafikte seçili olan lig ve dönemi gösterir. Aynı satırdaki modeller aynı karşılaşmalar üzerinde ölçülmüştür.</p>
+      </div>
+    </section>
+
+    <section class="method-section" id="yontem" aria-labelledby="method-title"><div class="shell">
+      <div class="section-heading"><div><p class="eyebrow">02 / YÖNTEM VE SINIRLAR</p><h2 id="method-title">Ölçümler ne anlatır?</h2></div></div>
+      <div class="definition-grid">
+        <article class="definition"><span class="def-index">01</span><h3>Brier puanı</h3><p>Ev sahibi galibiyeti, beraberlik ve deplasman galibiyeti için olasılıklarla gerçekleşen sonuç arasındaki kareli farkların toplamının ortalaması. <strong>Düşük daha iyidir.</strong></p></article>
+        <article class="definition"><span class="def-index">02</span><h3>Log kaybı</h3><p>Gerçekleşen sonuca atanan olasılığın negatif logaritmasının ortalaması. Çok düşük olasılık verilen gerçekleşmiş sonuçları daha sert cezalandırır. <strong>Düşük daha iyidir.</strong></p></article>
+        <article class="definition"><span class="def-index">03</span><h3>Doğruluk</h3><p>En yüksek olasılık verilen sonuç sınıfının gerçekten gerçekleştiği karşılaşmaların payı. <strong>Yüksek daha iyidir.</strong> Olasılıkların kalitesini tek başına ölçmez.</p></article>
+        <article class="definition"><span class="def-index">04</span><h3>Üst sınıf ECE</h3><p>Modelin en olası gördüğü sınıf için güven düzeyi ile gözlenen isabet arasındaki ağırlıklı mutlak fark. <strong>Düşük daha iyidir.</strong> Bölmelere ve örneklem büyüklüğüne duyarlıdır.</p></article>
+      </div>
+      <div class="method-note"><h3>Model tanımları</h3><p><strong>Sıklık:</strong> Önceki karşılaşmaların sınıf frekansı. <strong>Elo:</strong> Geçmiş sonuçlarla güncellenen takım gücü ve beraberlik bileşeni. <strong>Poisson:</strong> Önceki gol istatistiklerine dayalı gol dağılımları. Modellerin parametreleri karşılaştırmada sabit tutulmuştur.</p></div><div class="method-note"><h3>Yorum sınırı</h3><p>Karşılaştırmalar retrospektiftir. Kaynakta doğrulanmış sonuç yayımlanma saatleri bulunmaz; bu nedenle geçmişte belirli bir anda herkesin hangi bilgiye erişebildiği bağımsız olarak kanıtlanmaz. 2026/27 pencerelerinde yalnızca iki ay kümesi vardır; belirsizlik değerlendirmesi özellikle zayıftır. Bu pano model geliştirme veya bağımsız yeniden üretim iddiası taşımaz.</p></div>
+    </div></section>
+
+    <section class="shell provenance" id="kaynak" aria-labelledby="source-title"><div><p class="eyebrow">03 / KAYNAK VE KAPSAM</p><h2 id="source-title">Veri nereden geliyor?</h2><p>Karşılaşma sonuçları <a href="https://github.com/openfootball" rel="noopener noreferrer">OpenFootball</a> projesinin CC0 lisanslı açık futbol verilerine dayanır. Bu yayın yalnızca toplulaştırılmış ölçümleri içerir; ham karşılaşma verisi içermez.</p><p>Bu araştırma karşılaştırmasında yalnızca basit frekans referansı bağımsız olarak yeniden hesaplanmıştır; diğer modellerin bağımsız yeniden üretimi tamamlanmamıştır.</p></div><div class="source-stamp"><span>YAYIN KAPSAMI</span><strong>Futbol araştırması</strong><p>NBA: güncel veri kapsam dışı; kullanım hakları çözümlenmedi. Burada yalnızca durum bilgisi verilir.</p></div></section>
+  </main>
+  <footer class="site-footer"><div class="shell footer-inner"><span>FUTBOL / ARAŞTIRMA</span><span>Geçmişe dönük, eğitim amaçlı kamu panosu · 2026</span></div></footer>
+</body>
+</html>
