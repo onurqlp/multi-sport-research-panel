@@ -5,10 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#081b2a">
   <meta name="description" content="Üç futbol ligi için geçmişe dönük model ölçümlerini açıklayan, herkese açık eğitim panosu.">
-  <title>Futbol Araştırma Panosu | Geçmişe Dönük Model Ölçümleri</title>
+  <title>Multi-Sport Intelligence | Operasyon Paneli</title>
   <link rel="stylesheet" href="style.css">
   <script src="data.js" defer></script>
   <script src="app.js" defer></script>
+  <script src="operations.js" defer></script>
+  <script src="monitor.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Ana içeriğe geç</a>
@@ -16,10 +18,10 @@
     <div class="shell header-inner">
       <a class="brand" href="#top" aria-label="Futbol Araştırma Panosu, sayfa başı">
         <span class="brand-mark" aria-hidden="true">◈</span>
-        <span><strong>FUTBOL / ARAŞTIRMA</strong><small>Kamuya açık eğitim panosu</small></span>
+        <span><strong>MULTI-SPORT INTELLIGENCE</strong><small>Operasyon paneli</small></span>
       </a>
       <nav aria-label="Sayfa bölümleri">
-        <a href="#karsilastirma">Karşılaştırma</a>
+        <a href="#operasyon">Ana panel</a><a href="#karsilastirma">Model raporu</a>
         <a href="#yontem">Yöntem</a>
         <a href="#kaynak">Kaynak</a>
       </nav>
@@ -27,21 +29,20 @@
   </header>
 
   <main id="main">
-    <section class="hero shell" id="top" aria-labelledby="page-title">
-      <div class="hero-copy">
-        <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> FOOTBALL_RESEARCH_ONLY · TARİHSEL İNCELEME</p>
-        <h1 id="page-title">Futbolda model başarısı,<br><em>veriyle ve bağlamıyla.</em></h1>
-        <p class="lead">Üç ligde, altı geçmiş dönem penceresinde üç basit yaklaşımın sonuçlarını inceleyin. Gösterilen değerler tamamlanmış karşılaşmaların toplulaştırılmış değerlendirmeleridir.</p>
-        <div class="hero-links"><a class="button primary" href="#karsilastirma">Verileri incele <span aria-hidden="true">↗</span></a><a class="button subtle" href="#yontem">Ölçümleri öğren</a></div>
+    <section class="shell ops" id="operasyon" aria-labelledby="page-title">
+      <div class="ops-header"><div><p class="eyebrow" id="top">MULTI-SPORT INTELLIGENCE · OPERASYON</p><h1 id="page-title">Sistem sonuçları</h1><p class="ops-sub">Motorun son tamamlanan tarihsel çalışması ve maç kayıtları.</p></div><a class="button subtle" href="#karsilastirma">Model raporu</a></div>
+      <div class="ops-grid">
+        <article><span>Son çalışma</span><strong id="run-status">—</strong><small id="run-date">—</small></article>
+        <article><span>İşlenen maç</span><strong id="run-matches">—</strong><small>Son arşiv döneminde</small></article>
+        <article><span>Model değerlendirmesi</span><strong id="run-evaluations">—</strong><small>3 model / maç</small></article>
+        <article><span>Canlı veri / zamanlayıcı</span><strong class="ops-warning">Bağlı değil</strong><small>Otomatik çalışma doğrulanmadı</small></article>
       </div>
-      <aside class="hero-note" aria-label="Verinin kapsamı">
-        <span class="note-icon" aria-hidden="true">↗</span>
-        <p class="note-kicker">ARAŞTIRMA KAPSAMI</p>
-        <strong>Geçmiş sonuçlar,<br>güncel öngörü değil.</strong>
-        <p>2026/27 görünümü 20 Eylül 2026 tarihinde biter. Sonraki maçları veya bugün için bir olasılığı göstermez.</p>
-      </aside>
+      <div class="ops-notice"><strong>Veri tarihi: <span id="run-source">—</span></strong><span>Tamamlanmış maçlar üzerinde yeniden hesaplama. Bugünün maçları veya önceden kaydedilmiş canlı tahminler değildir. Harici oran verisi bağlı değil.</span></div>
+      <div class="ops-heading"><div><h2>Maç sonuçları ve model kontrolü</h2><p id="ops-count" role="status" aria-live="polite"></p></div><label for="ops-league">Lig <select id="ops-league"><option value="">Tüm ligler</option><option>Premier League</option><option>Bundesliga</option><option>La Liga</option></select></label></div>
+      <div id="ops-list" class="ops-list"></div>
+      <button id="ops-more" class="button subtle" type="button">Daha fazla maç göster</button>
+      <details class="ops-details"><summary>Diğer sporlar ve bağlantı durumu</summary><p>Basketbol: geçmiş motoru mevcut, güncel veri yayın hakları doğrulanmadı. Tenis: gerçek veri bağlantısı yok. Canlı oran kaynağı: bağlı değil. Otomatik çalışma: kurulmadı.</p></details>
     </section>
-
     <section class="shell summary" aria-label="Veri özeti">
       <div class="stat"><span class="stat-number">3</span><span class="stat-label">Futbol ligi</span></div>
       <div class="stat"><span class="stat-number">6</span><span class="stat-label">Geçmiş dönem penceresi</span></div>
@@ -51,7 +52,7 @@
 
     <section class="shell freshness" aria-labelledby="freshness-title">
       <div class="freshness-icon" aria-hidden="true">!</div>
-      <div><h2 id="freshness-title">Veri güncelliği ve eksikler</h2><p>2026/27 sonuç görünümü <strong>20 Eylül 2026</strong> tarihinde sonlanır; kaynak kesim kaydı 5 Aralık 2026’dır. Bu dönemde kesim öncesi <strong>233</strong> karşılaşmanın final skoru yoktu. Bu 233 eksik kayıt 1.221 değerlendirilmiş maçın içinde değildir; 20 Eylül sonrasına ait tamamlanmış sonuç bu arşivde yoktur. Eksiklerin etkisi bilinmiyor.</p></div>
+      <div><h2 id="freshness-title">Veri güncelliği ve eksikler</h2><p>2026/27 sonuç görünümü <strong>20 Eylül 2026</strong> tarihinde sonlanır; kaynak kesim kaydı 5 Aralık 2026’dır. Bu dönemde kesim öncesi <strong>233</strong> karşılaşmanın final skoru yoktu. Bu eksikler 1.221 değerlendirmeye dahil değildir; kısmi dönemin sonuçları dikkatle yorumlanmalıdır.</p></div>
     </section>
 
     <section class="shell explorer" id="karsilastirma" aria-labelledby="explorer-title">
@@ -98,8 +99,8 @@
       <div class="method-note"><h3>Model tanımları</h3><p><strong>Sıklık:</strong> Önceki karşılaşmaların sınıf frekansı. <strong>Elo:</strong> Geçmiş sonuçlarla güncellenen takım gücü ve beraberlik bileşeni. <strong>Poisson:</strong> Önceki gol istatistiklerine dayalı gol dağılımları. Modellerin parametreleri karşılaştırmada sabit tutulmuştur.</p></div><div class="method-note"><h3>Yorum sınırı</h3><p>Karşılaştırmalar retrospektiftir. Kaynakta doğrulanmış sonuç yayımlanma saatleri bulunmaz; bu nedenle geçmişte belirli bir anda herkesin hangi bilgiye erişebildiği bağımsız olarak kanıtlanmaz. 2026/27 pencerelerinde yalnızca iki ay kümesi vardır; belirsizlik değerlendirmesi özellikle zayıftır. Bu pano model geliştirme veya bağımsız yeniden üretim iddiası taşımaz.</p></div>
     </div></section>
 
-    <section class="shell provenance" id="kaynak" aria-labelledby="source-title"><div><p class="eyebrow">03 / KAYNAK VE KAPSAM</p><h2 id="source-title">Veri nereden geliyor?</h2><p>Karşılaşma sonuçları <a href="https://github.com/openfootball" rel="noopener noreferrer">OpenFootball</a> projesinin CC0 lisanslı açık futbol verilerine dayanır. Bu yayın yalnızca toplulaştırılmış ölçümleri içerir; ham karşılaşma verisi içermez.</p><p>Bu araştırma karşılaştırmasında yalnızca basit frekans referansı bağımsız olarak yeniden hesaplanmıştır; diğer modellerin bağımsız yeniden üretimi tamamlanmamıştır.</p></div><div class="source-stamp"><span>YAYIN KAPSAMI</span><strong>Futbol araştırması</strong><p>NBA: güncel veri kapsam dışı; kullanım hakları çözümlenmedi. Burada yalnızca durum bilgisi verilir.</p></div></section>
+    <section class="shell provenance" id="kaynak" aria-labelledby="source-title"><div><p class="eyebrow">03 / KAYNAK VE KAPSAM</p><h2 id="source-title">Veri nereden geliyor?</h2><p>Karşılaşma sonuçları <a href="https://github.com/openfootball" rel="noopener noreferrer">OpenFootball</a> projesinin CC0 lisanslı açık futbol verilerine dayanır. Bu yayın yalnızca toplulaştırılmış ölçümleri içerir; ham karşılaşma verisi içermez.</p><p>Bu araştırmada basit frekans referansı bağımsız olarak yeniden hesaplanmıştır; diğer modellerin bağımsız yeniden üretimi tamamlanmamıştır.</p></div><div class="source-stamp"><span>YAYIN KAPSAMI</span><strong>Futbol araştırması</strong><p>NBA: güncel veri kapsam dışı; kullanım hakları çözümlenmedi. Burada yalnızca durum bilgisi verilir.</p></div></section>
   </main>
-  <footer class="site-footer"><div class="shell footer-inner"><span>FUTBOL / ARAŞTIRMA</span><span>Geçmişe dönük, eğitim amaçlı kamu panosu · 2026</span></div></footer>
+  <footer class="site-footer"><div class="shell footer-inner"><span>MULTI-SPORT INTELLIGENCE</span><span>Geçmişe dönük, eğitim amaçlı kamu panosu · 2026</span></div></footer>
 </body>
 </html>
