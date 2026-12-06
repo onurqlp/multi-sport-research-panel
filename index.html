@@ -30,7 +30,7 @@
 
   <main id="main">
     <section class="shell ops" id="operasyon" aria-labelledby="page-title">
-      <div class="ops-header"><div><p class="eyebrow" id="top">MULTI-SPORT INTELLIGENCE · OPERASYON</p><h1 id="page-title">Sistem sonuçları</h1><p class="ops-sub">Motorun son tamamlanan tarihsel çalışması ve maç kayıtları.</p></div><a class="button subtle" href="#karsilastirma">Model raporu</a></div>
+      <div class="ops-header"><div><p class="eyebrow" id="top">MULTI-SPORT INTELLIGENCE · OPERASYON</p><h1 id="page-title">Maç analiz merkezi</h1><p class="ops-sub">Spor, lig ve tarih seç. Maç detayını açarak motorun hesapladığı tarihsel olasılık dağılımlarını incele.</p></div><a class="button subtle" href="#karsilastirma">Model raporu</a></div>
       <div class="ops-grid">
         <article><span>Son çalışma</span><strong id="run-status">—</strong><small id="run-date">—</small></article>
         <article><span>İşlenen maç</span><strong id="run-matches">—</strong><small>Son arşiv döneminde</small></article>
@@ -38,7 +38,15 @@
         <article><span>Canlı veri / zamanlayıcı</span><strong class="ops-warning">Bağlı değil</strong><small>Otomatik çalışma doğrulanmadı</small></article>
       </div>
       <div class="ops-notice"><strong>Veri tarihi: <span id="run-source">—</span></strong><span>Tamamlanmış maçlar üzerinde yeniden hesaplama. Bugünün maçları veya önceden kaydedilmiş canlı tahminler değildir. Harici oran verisi bağlı değil.</span></div>
-      <div class="ops-heading"><div><h2>Maç sonuçları ve model kontrolü</h2><p id="ops-count" role="status" aria-live="polite"></p></div><label for="ops-league">Lig <select id="ops-league"><option value="">Tüm ligler</option><option>Premier League</option><option>Bundesliga</option><option>La Liga</option></select></label></div>
+      <div class="ops-heading"><div><h2>Maç analizleri</h2><p id="ops-count" role="status" aria-live="polite"></p></div><span class="archive-tag">Tarihsel analiz</span></div>
+      <div class="ops-toolbar">
+        <label for="ops-sport">Spor<select id="ops-sport"><option value="football">Futbol</option><option value="basketball">Basketbol</option><option value="tennis">Tenis</option></select></label>
+        <label for="ops-league">Lig<select id="ops-league"><option value="">Tüm ligler</option><option>Premier League</option><option>Bundesliga</option><option>La Liga</option></select></label>
+        <label for="ops-date-filter">Tarih<select id="ops-date-filter"><option value="">Tüm tarihler</option></select></label>
+        <label for="ops-search">Takım ara<input id="ops-search" type="search" placeholder="Takım adı" autocomplete="off"></label>
+      </div>
+      <p id="ops-empty" class="ops-notice" role="status" hidden></p>
+      <div class="ops-list-head"><span>Lig / tarih</span><span>Karşılaşma</span><span>Skor</span><span>Model kontrolü</span></div>
       <div id="ops-list" class="ops-list"></div>
       <button id="ops-more" class="button subtle" type="button">Daha fazla maç göster</button>
       <details class="ops-details"><summary>Diğer sporlar ve bağlantı durumu</summary><p>Basketbol: geçmiş motoru mevcut, güncel veri yayın hakları doğrulanmadı. Tenis: gerçek veri bağlantısı yok. Canlı oran kaynağı: bağlı değil. Otomatik çalışma: kurulmadı.</p></details>
