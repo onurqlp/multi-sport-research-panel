@@ -70,7 +70,7 @@ class ArchiveTests(unittest.TestCase):
  def test_dashboard_expired_and_unmodeled(self):
     self.put()
     r=a.dashboard_summary(self.c,self.now+dt.timedelta(days=1))
-    self.assertEqual(r["availability"],{"active_observation":0,"expired":5,"unmodeled":3})
+    self.assertEqual(r["availability"],{"active_observation":0,"expired":5,"unmodeled":3,"unavailable":0})
  def test_reconciliation_resolved_never_active(self):
     self.put()
     rid,r=next((i,r) for i,r in a.rows(self.c,"records") if r["probabilities"])
@@ -79,4 +79,19 @@ class ArchiveTests(unittest.TestCase):
  def test_summary_read_only(self):
     self.put();before=a.check(self.c);a.dashboard_summary(self.c,self.now)
     self.assertEqual(before,a.check(self.c))
+ def test_unique_fixture_counter(self):
+    self.put();x=copy.deepcopy(self.x);x["generated_at"]=a.ts(a.parse(x["generated_at"])+dt.timedelta(seconds=1))
+    self.put(x)
+    r=a.dashboard_summary(self.c,self.now)
+    self.assertEqual(r["counts"]["records"],16)
+    self.assertEqual(r["unique_fixtures"],8)
+ def test_pending_vs_unavailable(self):
+    self.put()
+    r=a.dashboard_summary(self.c,self.now)
+    self.assertEqual(r["availability"]["unavailable"],5)
+    self.assertEqual(r["availability"]["expired"],0)
+ def test_replace_protected(self):
+    self.put();r=self.c.execute("SELECT * FROM records LIMIT 1").fetchone()
+    with self.assertRaises(sqlite3.IntegrityError):
+        self.c.execute("INSERT OR REPLACE INTO records VALUES(?,?,?)",(r["id"],r["payload"],r["sha"]))
 if __name__=="__main__":unittest.main(verbosity=2)

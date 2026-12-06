@@ -23,7 +23,7 @@ def download(url):
     return b
 def connect(path):
     c=sqlite3.connect(path,timeout=15);c.row_factory=sqlite3.Row
-    c.execute("PRAGMA foreign_keys=ON")
+    c.execute("PRAGMA foreign_keys=ON");c.execute("PRAGMA recursive_triggers=ON")
     for table in ("snapshots","records","events","runs"):
         c.execute(f"CREATE TABLE IF NOT EXISTS {table}(id TEXT PRIMARY KEY, payload TEXT NOT NULL, sha TEXT NOT NULL)")
         for action in ("UPDATE","DELETE"):
@@ -135,27 +135,36 @@ def execute(c,fetch=download,reconcile_now=True):
     return summary
 def dashboard_summary(c,now):
     """Read-only derived view; never creates or modifies archive records."""
+    if now.utcoffset() is None:raise ValueError("timezone required")
     latest={}
     for _,ev in rows(c,"events"):latest[ev["record_id"]]=ev
-    counts={"active_observation":0,"expired":0,"unmodeled":0}
-    status={}
+    counts={"active_observation":0,"expired":0,"unmodeled":0,"unavailable":0}
+    status={};unique={}
     for rid,r in rows(c,"records"):
+        k=(r["league"],r["match_id"])
+        if k not in unique or parse(r["first_observed_at"])>=parse(unique[k][1]["first_observed_at"]):unique[k]=(rid,r)
+    for rid,r in unique.values():
         event=latest.get(rid)
         state=event["result"]["status"] if event else "unreconciled"
         status[state]=status.get(state,0)+1
         if r["probabilities"] is None:counts["unmodeled"]+=1
         elif now>=parse(r["expires_at"]) or not r["observed_before_expiry"]:counts["expired"]+=1
-        elif state in ("pending",):counts["active_observation"]+=1
-        else:counts["expired"]+=1
-    return {"as_of":ts(now),"counts":check(c),"availability":counts,"result_status":status,
-            "scope":"observed research archive, not verified original publication or new forecasts",
+        elif state=="pending":counts["active_observation"]+=1
+        else:counts["unavailable"]+=1
+    return {"as_of":ts(now),"counts":check(c),"availability":counts,"unique_fixtures":len(unique),"result_status":status,
+            "scope":"observed research archive, not verified original publication or new forecasts; source manifest hashes are publisher claims unless separately fetched",
             "last_runs":[r for _,r in list(rows(c,"runs"))[-10:]]}
 
 def main():
     ap=argparse.ArgumentParser();ap.add_argument("--db",default="go3_local/archive.sqlite3");ap.add_argument("--output",default="go3_local/run_summary.json");ap.add_argument("--no-reconcile",action="store_true");args=ap.parse_args()
     p=Path(args.db);p.parent.mkdir(parents=True,exist_ok=True)
-    with closing(connect(p)) as c:
-        result=execute(c,reconcile_now=not args.no_reconcile);result["final_counts"]=check(c);result["dashboard"]=dashboard_summary(c,utc())
+    try:
+        with closing(connect(p)) as c:
+            check(c)
+            result=execute(c,reconcile_now=not args.no_reconcile);result["final_counts"]=check(c);result["dashboard"]=dashboard_summary(c,utc())
+    except Exception as exc:
+        # If the database itself cannot be trusted, do not write to it or retain a stale summary as valid.
+        result={"status":"archive_error","observed_at":ts(utc()),"error":type(exc).__name__,"dashboard":None,"valid":False}
     target=Path(args.output);target.parent.mkdir(parents=True,exist_ok=True)
     tmp=target.with_suffix(".tmp");tmp.write_text(json.dumps(result,indent=2)+"\n",encoding="utf-8");tmp.replace(target)
     print(json.dumps(result,ensure_ascii=True,indent=2))
