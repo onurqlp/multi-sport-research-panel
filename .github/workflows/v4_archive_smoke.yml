@@ -1,0 +1,21 @@
+name: V4 archive smoke test (isolated)
+on:
+  push:
+    branches: [v4-go3-cloud-check]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Unit tests
+        run: python3 -m unittest -q test_v4_archive test_v4_reconcile
+      - name: Real archive check, ephemeral runner
+        run: |
+          set -euo pipefail
+          python3 v4_archive.py --db /tmp/v4-archive.sqlite3 --output /tmp/v4-summary.json
+          python3 v4_archive.py --db /tmp/v4-archive.sqlite3 --output /tmp/v4-summary.json
+          python3 -c "import json; r=json.load(open('/tmp/v4-summary.json')); assert r['status']=='ok'; assert r['new_records']==0; assert r['new_snapshot']==0; print('Idempotence verified; ephemeral database; no publishing')"
