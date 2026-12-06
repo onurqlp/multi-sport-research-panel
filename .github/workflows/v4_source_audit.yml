@@ -1,0 +1,36 @@
+name: V4 public source audit
+on:
+  push:
+    branches: [v4-go5-release]
+    paths: ['v4/monitor.py', 'v4/test_monitor.py', '.github/workflows/v4_source_audit.yml']
+  schedule:
+    - cron: '35 8 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: v4-source-audit-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.ref_name }}
+      - name: Verify and observe public sources
+        run: |
+          set -euo pipefail
+          cd v4
+          python3 -m unittest -q test_monitor
+          python3 monitor.py
+          python3 monitor.py
+          python3 -c "import json,monitor; assert monitor.validate(json.load(open('audit.json')))"
+      - name: Persist audit log to the same branch
+        run: |
+          set -euo pipefail
+          git add -- v4/audit.json
+          if git diff --cached --quiet; then exit 0; fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'V4 append open source freshness audit'
+          git push origin "HEAD:${GITHUB_REF_NAME}"

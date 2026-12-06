@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#0b1c27">
+  <title>Multi-Sport Intelligence V4 PRO</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="data.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">İçeriğe geç</a>
+  <div class="app-shell">
+    <header class="masthead">
+      <div class="masthead-top">
+        <div class="brand"><span class="brand-mark" aria-hidden="true">V<span>4</span></span><span><strong>SPORTS / RESEARCH</strong><small>Kaynak ve model gözlemi</small></span></div>
+        <span class="mode-badge"><span class="mode-dot" aria-hidden="true"></span> Yalnızca araştırma</span>
+      </div>
+      <div class="hero">
+        <div><p class="eyebrow">V4 PRO · AÇIK KAYNAK ARAŞTIRMA</p><h1>Sahadaki veri, <em>bağlamıyla.</em></h1><p class="hero-copy">Kaynak güncelliği, denetim arşivi ve geriye dönük model testleri.</p></div>
+        <div class="asof" id="asof" aria-live="polite">Veri bekleniyor</div>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <nav class="tabbar" aria-label="Panel bölümleri"><div class="tablist" role="tablist" aria-label="Panel bölümleri">
+        <button id="tab-overview" class="tab active" role="tab" aria-controls="panel-overview" aria-selected="true" tabindex="0" data-tab="overview">Genel Bakış</button>
+        <button id="tab-archive" class="tab" role="tab" aria-controls="panel-archive" aria-selected="false" tabindex="-1" data-tab="archive">Arşiv</button>
+        <button id="tab-lab" class="tab" role="tab" aria-controls="panel-lab" aria-selected="false" tabindex="-1" data-tab="lab">Laboratuvar</button>
+        <button id="tab-runs" class="tab" role="tab" aria-controls="panel-runs" aria-selected="false" tabindex="-1" data-tab="runs">Çalıştırmalar</button>
+        <button id="tab-sources" class="tab" role="tab" aria-controls="panel-sources" aria-selected="false" tabindex="-1" data-tab="sources">Kaynaklar</button>
+      </div></nav>
+
+      <main id="main" tabindex="-1"><noscript><p class="notice">Bu yerel panelin görüntülenmesi için JavaScript gerekir.</p></noscript>
+        <p class="sub">Mevcut V3: <a href="../">önceki panel</a> · Kaynaklar: <a href="https://github.com/openfootball/football.json">OpenFootball (CC0)</a> · <a href="https://cricsheet.org/licensing/">Cricsheet (ODC-BY)</a> · <a href="https://opendatacommons.org/licenses/by/1-0/">lisans</a>.</p><div id="notice" class="notice" role="status" aria-live="polite"></div>
+        <section class="filterbar" aria-label="Görünüm filtreleri">
+          <div class="filter-intro"><span class="filter-icon" aria-hidden="true">⌕</span><span>Veriyi keşfet <small id="filter-hint">Filtreler ilgili bölümlere uygulanır</small></span></div>
+          <label>Spor <select id="sport-filter"><option value="">Tüm sporlar</option></select></label>
+          <label>Lig <select id="league-filter"><option value="">Tüm ligler</option></select></label>
+          <label class="search-label">Ara <input id="search-filter" type="search" placeholder="Lig, takım, model…" autocomplete="off"></label>
+          <button class="clear-button" id="clear-filters" type="button">Temizle</button>
+        </section>
+        <p id="filter-summary" class="sr-only" role="status" aria-live="polite"></p>
+
+        <section id="panel-overview" class="panel" role="tabpanel" aria-labelledby="tab-overview" tabindex="0"></section>
+        <section id="panel-archive" class="panel" role="tabpanel" aria-labelledby="tab-archive" tabindex="0" hidden></section>
+        <section id="panel-lab" class="panel" role="tabpanel" aria-labelledby="tab-lab" tabindex="0" hidden></section>
+        <section id="panel-runs" class="panel" role="tabpanel" aria-labelledby="tab-runs" tabindex="0" hidden></section>
+        <section id="panel-sources" class="panel" role="tabpanel" aria-labelledby="tab-sources" tabindex="0" hidden></section>
+      </main>
+      <footer><span>V4 / RESEARCH MONITOR</span><span>Kaynak denetimi ve tarihsel test · Maç tahmini servisi değildir.</span></footer>
+    </div>
+  </div>
+</body>
+</html>
