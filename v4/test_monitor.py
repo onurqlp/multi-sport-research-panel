@@ -23,4 +23,13 @@ class QC(unittest.TestCase):
   x,_=update(EMPTY,NOW,"one",lambda u:sample());self.assertNotIn("team1",json.dumps(x));self.assertNotIn("score",json.dumps(x))
  def test_expiry(self):
   x,_=update(EMPTY,NOW,"one",lambda u:sample());self.assertEqual(d.datetime.fromisoformat(x["runs"][0]["expires_at"])-NOW,d.timedelta(hours=30))
+ def test_rehashed_false_freshness(self):
+  x,_=update(EMPTY,NOW,"one",lambda u:sample("2026-09-20"));r=x["runs"][0];r["sources"][0]["status"]="recent_results";r["hash"]=digest({k:v for k,v in r.items() if k!="hash"})
+  with self.assertRaises(ValueError):validate(x)
+ def test_rehashed_bad_counts(self):
+  x,_=update(EMPTY,NOW,"one",lambda u:sample());r=x["runs"][0];r["sources"][0]["completed"]=2;r["hash"]=digest({k:v for k,v in r.items() if k!="hash"})
+  with self.assertRaises(ValueError):validate(x)
+ def test_rehashed_wrong_time(self):
+  x,_=update(EMPTY,NOW,"one",lambda u:sample());r=x["runs"][0];r["sources"][0]["checked_at"]="2026-12-05T12:00:00+00:00";r["hash"]=digest({k:v for k,v in r.items() if k!="hash"})
+  with self.assertRaises(ValueError):validate(x)
 if __name__=="__main__":unittest.main()

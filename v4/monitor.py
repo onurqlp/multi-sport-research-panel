@@ -1,5 +1,5 @@
 """V4 open-source freshness audit only. No match-level data or forecasts."""
-import datetime as dt, hashlib,json,os,sys,urllib.request
+import datetime as dt, hashlib,json,os,sys,urllib.request,re
 from pathlib import Path
 UTC=dt.timezone.utc
 ROOT=Path(__file__).resolve().parent
@@ -35,17 +35,29 @@ def inspect(code,now,fetcher):
     return result
 def validate(log):
     if set(log)!={"schema","runs"} or log["schema"]!="v4-source-audit-1" or not isinstance(log["runs"],list):raise ValueError("log_schema")
-    prev=None;ids=set()
+    prev=None;ids=set();last_time=None
     for run in log["runs"]:
         if set(run)!={"observed_at","expires_at","run_key","sources","status","previous_hash","hash"}:raise ValueError("run_schema")
         h=run["hash"];body={k:v for k,v in run.items() if k!="hash"}
         if h!=digest(body) or run["previous_hash"]!=prev or run["run_key"] in ids:raise ValueError("chain")
         t=dt.datetime.fromisoformat(run["observed_at"]);end=dt.datetime.fromisoformat(run["expires_at"])
-        if t.utcoffset()!=dt.timedelta(0) or end-t!=dt.timedelta(hours=30):raise ValueError("time")
+        if t.utcoffset()!=dt.timedelta(0) or end-t!=dt.timedelta(hours=30) or (last_time is not None and t<last_time):raise ValueError("time")
+        last_time=t
+        if not isinstance(run["run_key"],str) or not re.fullmatch(r"[A-Za-z0-9:+-]{1,80}",run["run_key"]):raise ValueError("run_key")
         if [r["code"] for r in run["sources"]]!=list(LEAGUES):raise ValueError("sources")
         for r in run["sources"]:
             allowed={"code","league","url","license","checked_at","status","records","completed","last_result","age_days","sha256","error"}
-            if set(r)-allowed or r["league"]!=LEAGUES[r["code"]] or r["license"]!="CC0-1.0" or not r["url"].startswith("https://raw.githubusercontent.com/openfootball/football.json/master/"):raise ValueError("source_scope")
+            y=t.year if t.month>=7 else t.year-1
+            url=f"https://raw.githubusercontent.com/openfootball/football.json/master/{y}-{str(y+1)[-2:]}/{r['code']}.json"
+            if set(r)!=(allowed if r.get("status")=="source_error" else allowed-{"error"}) or r["league"]!=LEAGUES[r["code"]] or r["license"]!="CC0-1.0" or r["url"]!=url or r["checked_at"]!=run["observed_at"]:raise ValueError("source_scope")
+            if r["status"]=="source_error":
+                if any(r[k] is not None for k in ("records","completed","last_result","age_days","sha256")) or not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*",r["error"]):raise ValueError("error_payload")
+            else:
+                if any(type(r[k])!=int or r[k]<0 for k in ("records","completed")) or r["completed"]>r["records"] or not re.fullmatch(r"[0-9a-f]{64}",r["sha256"]):raise ValueError("source_counts")
+                age=(t.date()-dt.date.fromisoformat(r["last_result"])).days if r["last_result"] is not None else None
+                if (r["completed"]==0)!=(age is None) or (age is not None and age<0) or r["age_days"]!=age or r["status"]!=("recent_results" if age is not None and age<=7 else "stale_results"):raise ValueError("source_freshness")
+        failures=sum(r["status"]=="source_error" for r in run["sources"])
+        if run["status"]!=("ok" if failures==0 else "source_error" if failures==len(LEAGUES) else "partial"):raise ValueError("run_status")
         prev=h;ids.add(run["run_key"])
     return True
 def update(log,now,run_key,fetcher=fetch):
@@ -60,6 +72,7 @@ def main():
     now=dt.datetime.now(UTC);run_key=os.getenv("GITHUB_RUN_ID","local-"+stamp(now))+"-"+os.getenv("GITHUB_RUN_ATTEMPT","1")
     out,changed=update(log,now,run_key)
     if changed:
+        if len(json.dumps(out).encode())>20_000_000:raise ValueError("audit_size_limit")
         tmp=path.with_suffix(".tmp");tmp.write_text(json.dumps(out,ensure_ascii=False,indent=2)+"\n",encoding="utf-8");tmp.replace(path)
     r=out["runs"][-1];print("audit",len(out["runs"]),r["status"],"changed",changed,[(s["code"],s["status"],s["last_result"],s["completed"]) for s in r["sources"]])
 if __name__=="__main__":main()
