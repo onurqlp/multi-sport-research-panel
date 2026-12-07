@@ -300,6 +300,81 @@
       "status": "ok",
       "previous_hash": "9fe6922742cec2ed1cb7873d15cca8f231ce154eea5de416f15df2ead8b59bb4",
       "hash": "3e15497d2dd9f1859d50acbbe2e7fb0f9757ece690cd4b893c29ff093d4b9f42"
+    },
+    {
+      "observed_at": "2026-12-07T22:05:36+00:00",
+      "expires_at": "2026-12-09T04:05:36+00:00",
+      "run_key": "47930198904-1",
+      "sources": [
+        {
+          "code": "en.1",
+          "league": "Premier League",
+          "url": "https://raw.githubusercontent.com/openfootball/football.json/master/2026-27/en.1.json",
+          "license": "CC0-1.0",
+          "checked_at": "2026-12-07T22:05:36+00:00",
+          "status": "stale_results",
+          "records": 380,
+          "completed": 50,
+          "last_result": "2026-09-20",
+          "age_days": 78,
+          "sha256": "bb91f0ab3e8359df163bb9ec98549bfed85e200dd4c32f3bd606b5890d932dd2"
+        },
+        {
+          "code": "de.1",
+          "league": "Bundesliga",
+          "url": "https://raw.githubusercontent.com/openfootball/football.json/master/2026-27/de.1.json",
+          "license": "CC0-1.0",
+          "checked_at": "2026-12-07T22:05:36+00:00",
+          "status": "stale_results",
+          "records": 306,
+          "completed": 36,
+          "last_result": "2026-09-20",
+          "age_days": 78,
+          "sha256": "07fab65d4a1de8ce4c8472da9ccf4d1d2b145ecd5abdc5b6d4250a5c119d7681"
+        },
+        {
+          "code": "es.1",
+          "league": "La Liga",
+          "url": "https://raw.githubusercontent.com/openfootball/football.json/master/2026-27/es.1.json",
+          "license": "CC0-1.0",
+          "checked_at": "2026-12-07T22:05:36+00:00",
+          "status": "stale_results",
+          "records": 380,
+          "completed": 69,
+          "last_result": "2026-09-20",
+          "age_days": 78,
+          "sha256": "4b1a9906e3f2b279a1f25497a38f2f58e21ec19ea726b882fa646da7c07bc0e0"
+        },
+        {
+          "code": "it.1",
+          "league": "Serie A",
+          "url": "https://raw.githubusercontent.com/openfootball/football.json/master/2026-27/it.1.json",
+          "license": "CC0-1.0",
+          "checked_at": "2026-12-07T22:05:36+00:00",
+          "status": "stale_results",
+          "records": 380,
+          "completed": 50,
+          "last_result": "2026-09-20",
+          "age_days": 78,
+          "sha256": "721a6c220fecb8208287e41401fa2fce652cd23765ce58a39bf98cdaa3d528ad"
+        },
+        {
+          "code": "fr.1",
+          "league": "Ligue 1",
+          "url": "https://raw.githubusercontent.com/openfootball/football.json/master/2026-27/fr.1.json",
+          "license": "CC0-1.0",
+          "checked_at": "2026-12-07T22:05:36+00:00",
+          "status": "stale_results",
+          "records": 306,
+          "completed": 45,
+          "last_result": "2026-09-20",
+          "age_days": 78,
+          "sha256": "f875275f835e378fc8c4e7d48c7a2f327e7d426237bd057fe652fd47f30b5a4f"
+        }
+      ],
+      "status": "ok",
+      "previous_hash": "3e15497d2dd9f1859d50acbbe2e7fb0f9757ece690cd4b893c29ff093d4b9f42",
+      "hash": "5fc5dcf58b845cd4b3e521ab3c1675ab0f05570ee26e20bf7e9da2649af74653"
     }
   ]
 }
