@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-06T10:55:22.406699+00:00",
-  "local_date": "2026-12-06",
+  "generated_at": "2026-12-07T21:48:57.400220+00:00",
+  "local_date": "2026-12-08",
   "scope": "sporting outcome probabilities; no odds or betting recommendations",
   "license": "ODbL-1.0",
   "attribution": "Data from OpenLigaDB (www.openligadb.de), licensed under ODbL 1.0",
   "leagues": [
     {
       "league": "Bundesliga",
-      "last_result": "2026-12-05",
-      "history_games": 1024,
+      "last_result": "2026-12-06",
+      "history_games": 1026,
       "model_status": "available",
       "validation": {
         "frequency": {
@@ -30,12 +30,12 @@
           "accuracy": 0.5490196078431373
         }
       },
-      "upcoming": 2
+      "upcoming": 0
     },
     {
       "league": "2. Bundesliga",
-      "last_result": "2026-12-05",
-      "history_games": 1041,
+      "last_result": "2026-12-06",
+      "history_games": 1044,
       "model_status": "available",
       "validation": {
         "frequency": {
@@ -57,7 +57,7 @@
           "accuracy": 0.43137254901960786
         }
       },
-      "upcoming": 3
+      "upcoming": 0
     },
     {
       "league": "Premier League",
@@ -65,163 +65,10 @@
       "history_games": 130,
       "model_status": "insufficient_history_or_stale",
       "validation": {},
-      "upcoming": 3
+      "upcoming": 0
     }
   ],
-  "matches": [
-    {
-      "id": "83726",
-      "league": "2. Bundesliga",
-      "home": "VfL Wolfsburg",
-      "away": "1. FC Magdeburg",
-      "kickoff_utc": "2026-12-06T12:30:00+00:00",
-      "probabilities": {
-        "frequency": [
-          0.4454023,
-          0.25383142,
-          0.30076628
-        ],
-        "elo": [
-          0.44311615,
-          0.274922,
-          0.28196185
-        ],
-        "poisson": [
-          0.57742485,
-          0.19864499,
-          0.22393016
-        ]
-      },
-      "status": "model_available"
-    },
-    {
-      "id": "83729",
-      "league": "2. Bundesliga",
-      "home": "FC St. Pauli",
-      "away": "1. FC Heidenheim 1846",
-      "kickoff_utc": "2026-12-06T12:30:00+00:00",
-      "probabilities": {
-        "frequency": [
-          0.4454023,
-          0.25383142,
-          0.30076628
-        ],
-        "elo": [
-          0.50317843,
-          0.26540681,
-          0.23141475
-        ],
-        "poisson": [
-          0.57251944,
-          0.21147998,
-          0.21600059
-        ]
-      },
-      "status": "model_available"
-    },
-    {
-      "id": "83732",
-      "league": "2. Bundesliga",
-      "home": "SV Darmstadt 98",
-      "away": "Eintracht Braunschweig",
-      "kickoff_utc": "2026-12-06T12:30:00+00:00",
-      "probabilities": {
-        "frequency": [
-          0.4454023,
-          0.25383142,
-          0.30076628
-        ],
-        "elo": [
-          0.47447778,
-          0.27053468,
-          0.25498754
-        ],
-        "poisson": [
-          0.56853163,
-          0.22384903,
-          0.20761935
-        ]
-      },
-      "status": "model_available"
-    },
-    {
-      "id": "86663",
-      "league": "Premier League",
-      "home": "Everton FC",
-      "away": "Fulham FC",
-      "kickoff_utc": "2026-12-06T14:00:00+00:00",
-      "probabilities": null,
-      "status": "insufficient_history"
-    },
-    {
-      "id": "86666",
-      "league": "Premier League",
-      "home": "Newcastle United FC",
-      "away": "Sunderland",
-      "kickoff_utc": "2026-12-06T14:00:00+00:00",
-      "probabilities": null,
-      "status": "insufficient_history"
-    },
-    {
-      "id": "83262",
-      "league": "Bundesliga",
-      "home": "FC Schalke 04",
-      "away": "Borussia Dortmund",
-      "kickoff_utc": "2026-12-06T14:30:00+00:00",
-      "probabilities": {
-        "frequency": [
-          0.42745862,
-          0.25121714,
-          0.32132425
-        ],
-        "elo": [
-          0.17743853,
-          0.24828007,
-          0.5742814
-        ],
-        "poisson": [
-          0.17867511,
-          0.22407289,
-          0.597252
-        ]
-      },
-      "status": "model_available"
-    },
-    {
-      "id": "83263",
-      "league": "Bundesliga",
-      "home": "SV 07 Elversberg",
-      "away": "VfB Stuttgart",
-      "kickoff_utc": "2026-12-06T16:30:00+00:00",
-      "probabilities": {
-        "frequency": [
-          0.42745862,
-          0.25121714,
-          0.32132425
-        ],
-        "elo": [
-          0.30934356,
-          0.27791649,
-          0.41273994
-        ],
-        "poisson": [
-          0.27586086,
-          0.20804361,
-          0.51609553
-        ]
-      },
-      "status": "model_available"
-    },
-    {
-      "id": "86668",
-      "league": "Premier League",
-      "home": "Tottenham Hotspur FC",
-      "away": "FC Arsenal",
-      "kickoff_utc": "2026-12-06T16:30:00+00:00",
-      "probabilities": null,
-      "status": "insufficient_history"
-    }
-  ],
+  "matches": [],
   "sources": [
     {
       "url": "https://api.openligadb.de/getmatchdata/bl1/2023",
@@ -243,7 +90,7 @@
     },
     {
       "url": "https://api.openligadb.de/getmatchdata/bl1/2026",
-      "sha256": "f33210ca21077b7b0c276045a5c42959330f42bc9822e79cc3bb0f105c362b12",
+      "sha256": "0fb702a25b33138c1640df928df0002432595c1cece19fb5bf162e4ca38ba1fb",
       "records": 306,
       "license": "ODbL-1.0"
     },
@@ -267,7 +114,7 @@
     },
     {
       "url": "https://api.openligadb.de/getmatchdata/bl2/2026",
-      "sha256": "f5df880fc5c08d161c5ecd6aec4db45c94a02fde88410af22143d41a01b3b1e0",
+      "sha256": "3474248b041cc695a75d387dac55aa4672b159a04b279aff16e63d8dc1c71b70",
       "records": 306,
       "license": "ODbL-1.0"
     },
