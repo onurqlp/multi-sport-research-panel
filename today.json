@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-08T20:21:14.610326+00:00",
-  "local_date": "2026-12-08",
+  "generated_at": "2026-12-09T23:25:02.448121+00:00",
+  "local_date": "2026-12-10",
   "scope": "sporting outcome probabilities; no odds or betting recommendations",
   "license": "ODbL-1.0",
   "attribution": "Data from OpenLigaDB (www.openligadb.de), licensed under ODbL 1.0",
@@ -61,8 +61,8 @@
     },
     {
       "league": "Premier League",
-      "last_result": "2026-12-03",
-      "history_games": 130,
+      "last_result": "2026-12-06",
+      "history_games": 140,
       "model_status": "insufficient_history_or_stale",
       "validation": {},
       "upcoming": 0
@@ -120,7 +120,7 @@
     },
     {
       "url": "https://api.openligadb.de/getmatchdata/pl/2026",
-      "sha256": "dc596215996076add92b6f1b48f90eb9d3fc558a695c4723b7351f053e8a9895",
+      "sha256": "b0446d64489bc9fe036a427427afef0f44c3b7c73bdb4f1ab10db69e6c1197d0",
       "records": 380,
       "license": "ODbL-1.0"
     }
