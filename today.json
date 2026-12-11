@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-09T23:25:02.448121+00:00",
-  "local_date": "2026-12-10",
+  "generated_at": "2026-12-11T01:30:14.107068+00:00",
+  "local_date": "2026-12-11",
   "scope": "sporting outcome probabilities; no odds or betting recommendations",
   "license": "ODbL-1.0",
   "attribution": "Data from OpenLigaDB (www.openligadb.de), licensed under ODbL 1.0",
@@ -30,7 +30,7 @@
           "accuracy": 0.5490196078431373
         }
       },
-      "upcoming": 0
+      "upcoming": 1
     },
     {
       "league": "2. Bundesliga",
@@ -57,7 +57,7 @@
           "accuracy": 0.43137254901960786
         }
       },
-      "upcoming": 0
+      "upcoming": 2
     },
     {
       "league": "Premier League",
@@ -68,7 +68,83 @@
       "upcoming": 0
     }
   ],
-  "matches": [],
+  "matches": [
+    {
+      "id": "83747",
+      "league": "2. Bundesliga",
+      "home": "DSC Arminia Bielefeld",
+      "away": "1. FC Kaiserslautern",
+      "kickoff_utc": "2026-12-11T17:30:00+00:00",
+      "probabilities": {
+        "frequency": [
+          0.44603629,
+          0.25310411,
+          0.3008596
+        ],
+        "elo": [
+          0.35172855,
+          0.27994644,
+          0.36832501
+        ],
+        "poisson": [
+          0.46320275,
+          0.2356251,
+          0.30117215
+        ]
+      },
+      "status": "model_available"
+    },
+    {
+      "id": "83748",
+      "league": "2. Bundesliga",
+      "home": "1. FC Magdeburg",
+      "away": "1. FC Nürnberg",
+      "kickoff_utc": "2026-12-11T17:30:00+00:00",
+      "probabilities": {
+        "frequency": [
+          0.44603629,
+          0.25310411,
+          0.3008596
+        ],
+        "elo": [
+          0.44831174,
+          0.27428471,
+          0.27740355
+        ],
+        "poisson": [
+          0.50268318,
+          0.21911198,
+          0.27820484
+        ]
+      },
+      "status": "model_available"
+    },
+    {
+      "id": "83269",
+      "league": "Bundesliga",
+      "home": "Hamburger SV",
+      "away": "FC Schalke 04",
+      "kickoff_utc": "2026-12-11T19:30:00+00:00",
+      "probabilities": {
+        "frequency": [
+          0.42759961,
+          0.25072886,
+          0.32167153
+        ],
+        "elo": [
+          0.46956454,
+          0.27130689,
+          0.25912857
+        ],
+        "poisson": [
+          0.46460241,
+          0.27444813,
+          0.26094946
+        ]
+      },
+      "status": "model_available"
+    }
+  ],
   "sources": [
     {
       "url": "https://api.openligadb.de/getmatchdata/bl1/2023",
