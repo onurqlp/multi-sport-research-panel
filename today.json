@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-11T01:30:14.107068+00:00",
-  "local_date": "2026-12-11",
+  "generated_at": "2026-12-12T01:28:22.244348+00:00",
+  "local_date": "2026-12-12",
   "scope": "sporting outcome probabilities; no odds or betting recommendations",
   "license": "ODbL-1.0",
   "attribution": "Data from OpenLigaDB (www.openligadb.de), licensed under ODbL 1.0",
   "leagues": [
     {
       "league": "Bundesliga",
-      "last_result": "2026-12-06",
-      "history_games": 1026,
+      "last_result": "2026-12-11",
+      "history_games": 1027,
       "model_status": "available",
       "validation": {
         "frequency": {
@@ -30,12 +30,12 @@
           "accuracy": 0.5490196078431373
         }
       },
-      "upcoming": 1
+      "upcoming": 5
     },
     {
       "league": "2. Bundesliga",
-      "last_result": "2026-12-06",
-      "history_games": 1044,
+      "last_result": "2026-12-11",
+      "history_games": 1046,
       "model_status": "available",
       "validation": {
         "frequency": {
@@ -57,7 +57,7 @@
           "accuracy": 0.43137254901960786
         }
       },
-      "upcoming": 2
+      "upcoming": 4
     },
     {
       "league": "Premier League",
@@ -65,81 +65,267 @@
       "history_games": 140,
       "model_status": "insufficient_history_or_stale",
       "validation": {},
-      "upcoming": 0
+      "upcoming": 4
     }
   ],
   "matches": [
     {
-      "id": "83747",
+      "id": "83743",
       "league": "2. Bundesliga",
-      "home": "DSC Arminia Bielefeld",
-      "away": "1. FC Kaiserslautern",
-      "kickoff_utc": "2026-12-11T17:30:00+00:00",
+      "home": "Hertha BSC",
+      "away": "SV Darmstadt 98",
+      "kickoff_utc": "2026-12-12T12:00:00+00:00",
       "probabilities": {
         "frequency": [
-          0.44603629,
-          0.25310411,
-          0.3008596
+          0.44518589,
+          0.25452812,
+          0.30028599
         ],
         "elo": [
-          0.35172855,
-          0.27994644,
-          0.36832501
+          0.58786065,
+          0.24430526,
+          0.16783409
         ],
         "poisson": [
-          0.46320275,
-          0.2356251,
-          0.30117215
+          0.51683231,
+          0.2222694,
+          0.26089829
         ]
       },
       "status": "model_available"
     },
     {
-      "id": "83748",
+      "id": "83746",
       "league": "2. Bundesliga",
-      "home": "1. FC Magdeburg",
-      "away": "1. FC Nürnberg",
-      "kickoff_utc": "2026-12-11T17:30:00+00:00",
+      "home": "Holstein Kiel",
+      "away": "Hannover 96",
+      "kickoff_utc": "2026-12-12T12:00:00+00:00",
       "probabilities": {
         "frequency": [
-          0.44603629,
-          0.25310411,
-          0.3008596
+          0.44518589,
+          0.25452812,
+          0.30028599
         ],
         "elo": [
-          0.44831174,
-          0.27428471,
-          0.27740355
+          0.33179195,
+          0.27936672,
+          0.38884134
         ],
         "poisson": [
-          0.50268318,
-          0.21911198,
-          0.27820484
+          0.42738057,
+          0.26191575,
+          0.31070369
         ]
       },
       "status": "model_available"
     },
     {
-      "id": "83269",
+      "id": "83749",
+      "league": "2. Bundesliga",
+      "home": "Eintracht Braunschweig",
+      "away": "Karlsruher SC",
+      "kickoff_utc": "2026-12-12T12:00:00+00:00",
+      "probabilities": {
+        "frequency": [
+          0.44518589,
+          0.25452812,
+          0.30028599
+        ],
+        "elo": [
+          0.39373845,
+          0.27913637,
+          0.32712517
+        ],
+        "poisson": [
+          0.33722583,
+          0.24042128,
+          0.42235289
+        ]
+      },
+      "status": "model_available"
+    },
+    {
+      "id": "83264",
       "league": "Bundesliga",
-      "home": "Hamburger SV",
-      "away": "FC Schalke 04",
-      "kickoff_utc": "2026-12-11T19:30:00+00:00",
+      "home": "Borussia Dortmund",
+      "away": "FC Augsburg",
+      "kickoff_utc": "2026-12-12T14:30:00+00:00",
       "probabilities": {
         "frequency": [
-          0.42759961,
-          0.25072886,
-          0.32167153
+          0.42718447,
+          0.25048544,
+          0.3223301
         ],
         "elo": [
-          0.46956454,
-          0.27130689,
-          0.25912857
+          0.65317673,
+          0.22204483,
+          0.12477844
         ],
         "poisson": [
-          0.46460241,
-          0.27444813,
-          0.26094946
+          0.6669406,
+          0.18561163,
+          0.14744777
+        ]
+      },
+      "status": "model_available"
+    },
+    {
+      "id": "83265",
+      "league": "Bundesliga",
+      "home": "VfB Stuttgart",
+      "away": "1. FC Union Berlin",
+      "kickoff_utc": "2026-12-12T14:30:00+00:00",
+      "probabilities": {
+        "frequency": [
+          0.42718447,
+          0.25048544,
+          0.3223301
+        ],
+        "elo": [
+          0.62502497,
+          0.23227906,
+          0.14269596
+        ],
+        "poisson": [
+          0.69894053,
+          0.17478468,
+          0.12627479
+        ]
+      },
+      "status": "model_available"
+    },
+    {
+      "id": "83270",
+      "league": "Bundesliga",
+      "home": "1. FC Köln",
+      "away": "RB Leipzig",
+      "kickoff_utc": "2026-12-12T14:30:00+00:00",
+      "probabilities": {
+        "frequency": [
+          0.42718447,
+          0.25048544,
+          0.3223301
+        ],
+        "elo": [
+          0.20184078,
+          0.25704275,
+          0.54111646
+        ],
+        "poisson": [
+          0.22004126,
+          0.22005004,
+          0.5599087
+        ]
+      },
+      "status": "model_available"
+    },
+    {
+      "id": "83272",
+      "league": "Bundesliga",
+      "home": "SC Paderborn 07",
+      "away": "SV 07 Elversberg",
+      "kickoff_utc": "2026-12-12T14:30:00+00:00",
+      "probabilities": {
+        "frequency": [
+          0.42718447,
+          0.25048544,
+          0.3223301
+        ],
+        "elo": [
+          0.41865897,
+          0.27743243,
+          0.3039086
+        ],
+        "poisson": [
+          0.48388406,
+          0.22185856,
+          0.29425737
+        ]
+      },
+      "status": "model_available"
+    },
+    {
+      "id": "86673",
+      "league": "Premier League",
+      "home": "Fulham FC",
+      "away": "Brentford F.C.",
+      "kickoff_utc": "2026-12-12T15:00:00+00:00",
+      "probabilities": null,
+      "status": "insufficient_history"
+    },
+    {
+      "id": "86675",
+      "league": "Premier League",
+      "home": "Ipswich Town",
+      "away": "Newcastle United FC",
+      "kickoff_utc": "2026-12-12T15:00:00+00:00",
+      "probabilities": null,
+      "status": "insufficient_history"
+    },
+    {
+      "id": "86676",
+      "league": "Premier League",
+      "home": "FC Liverpool",
+      "away": "Leeds United",
+      "kickoff_utc": "2026-12-12T15:00:00+00:00",
+      "probabilities": null,
+      "status": "insufficient_history"
+    },
+    {
+      "id": "83268",
+      "league": "Bundesliga",
+      "home": "Borussia Mönchengladbach",
+      "away": "Eintracht Frankfurt",
+      "kickoff_utc": "2026-12-12T17:30:00+00:00",
+      "probabilities": {
+        "frequency": [
+          0.42718447,
+          0.25048544,
+          0.3223301
+        ],
+        "elo": [
+          0.27392113,
+          0.27377,
+          0.45230887
+        ],
+        "poisson": [
+          0.36322026,
+          0.22510046,
+          0.41167928
+        ]
+      },
+      "status": "model_available"
+    },
+    {
+      "id": "86677",
+      "league": "Premier League",
+      "home": "Manchester City",
+      "away": "Chelsea FC",
+      "kickoff_utc": "2026-12-12T17:30:00+00:00",
+      "probabilities": null,
+      "status": "insufficient_history"
+    },
+    {
+      "id": "83745",
+      "league": "2. Bundesliga",
+      "home": "Dynamo Dresden",
+      "away": "Energie Cottbus",
+      "kickoff_utc": "2026-12-12T19:30:00+00:00",
+      "probabilities": {
+        "frequency": [
+          0.44518589,
+          0.25452812,
+          0.30028599
+        ],
+        "elo": [
+          0.43783123,
+          0.2755332,
+          0.28663557
+        ],
+        "poisson": [
+          0.50771204,
+          0.21884549,
+          0.27344248
         ]
       },
       "status": "model_available"
@@ -166,7 +352,7 @@
     },
     {
       "url": "https://api.openligadb.de/getmatchdata/bl1/2026",
-      "sha256": "0fb702a25b33138c1640df928df0002432595c1cece19fb5bf162e4ca38ba1fb",
+      "sha256": "a415dcb5206624ffd56c048df66832f99c982764820fdac2f3f46c86ae8df496",
       "records": 306,
       "license": "ODbL-1.0"
     },
@@ -190,7 +376,7 @@
     },
     {
       "url": "https://api.openligadb.de/getmatchdata/bl2/2026",
-      "sha256": "3474248b041cc695a75d387dac55aa4672b159a04b279aff16e63d8dc1c71b70",
+      "sha256": "fc71976304437bd7d5a3577fdd5bf1f8041fb0ade210f0587604d32a58ad2166",
       "records": 306,
       "license": "ODbL-1.0"
     },
