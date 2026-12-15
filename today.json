@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-13T23:44:18.691192+00:00",
-  "local_date": "2026-12-14",
+  "generated_at": "2026-12-15T04:59:36.518845+00:00",
+  "local_date": "2026-12-15",
   "scope": "sporting outcome probabilities; no odds or betting recommendations",
   "license": "ODbL-1.0",
   "attribution": "Data from OpenLigaDB (www.openligadb.de), licensed under ODbL 1.0",
@@ -65,20 +65,10 @@
       "history_games": 149,
       "model_status": "insufficient_history_or_stale",
       "validation": {},
-      "upcoming": 1
+      "upcoming": 0
     }
   ],
-  "matches": [
-    {
-      "id": "86674",
-      "league": "Premier League",
-      "home": "Hull City",
-      "away": "Tottenham Hotspur FC",
-      "kickoff_utc": "2026-12-14T20:00:00+00:00",
-      "probabilities": null,
-      "status": "insufficient_history"
-    }
-  ],
+  "matches": [],
   "sources": [
     {
       "url": "https://api.openligadb.de/getmatchdata/bl1/2023",
