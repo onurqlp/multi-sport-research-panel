@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-17T15:01:57.991804+00:00",
-  "local_date": "2026-12-17",
+  "generated_at": "2026-12-18T14:58:05.294666+00:00",
+  "local_date": "2026-12-18",
   "scope": "sporting outcome probabilities; no odds or betting recommendations",
   "license": "ODbL-1.0",
   "attribution": "Data from OpenLigaDB (www.openligadb.de), licensed under ODbL 1.0",
@@ -30,7 +30,7 @@
           "accuracy": 0.5490196078431373
         }
       },
-      "upcoming": 0
+      "upcoming": 1
     },
     {
       "league": "2. Bundesliga",
@@ -57,7 +57,7 @@
           "accuracy": 0.43137254901960786
         }
       },
-      "upcoming": 0
+      "upcoming": 2
     },
     {
       "league": "Premier League",
@@ -68,7 +68,83 @@
       "upcoming": 0
     }
   ],
-  "matches": [],
+  "matches": [
+    {
+      "id": "83760",
+      "league": "2. Bundesliga",
+      "home": "1. FC Nürnberg",
+      "away": "VfL Osnabrück",
+      "kickoff_utc": "2026-12-18T17:30:00+00:00",
+      "probabilities": {
+        "frequency": [
+          0.44602273,
+          0.25473485,
+          0.29924242
+        ],
+        "elo": [
+          0.57876935,
+          0.24699122,
+          0.17423943
+        ],
+        "poisson": [
+          0.61728375,
+          0.20853812,
+          0.17417814
+        ]
+      },
+      "status": "model_available"
+    },
+    {
+      "id": "83766",
+      "league": "2. Bundesliga",
+      "home": "Energie Cottbus",
+      "away": "Holstein Kiel",
+      "kickoff_utc": "2026-12-18T17:30:00+00:00",
+      "probabilities": {
+        "frequency": [
+          0.44602273,
+          0.25473485,
+          0.29924242
+        ],
+        "elo": [
+          0.3848036,
+          0.27953027,
+          0.33566612
+        ],
+        "poisson": [
+          0.31978263,
+          0.24026238,
+          0.439955
+        ]
+      },
+      "status": "model_available"
+    },
+    {
+      "id": "83273",
+      "league": "Bundesliga",
+      "home": "FC Bayern München",
+      "away": "SV Werder Bremen",
+      "kickoff_utc": "2026-12-18T19:30:00+00:00",
+      "probabilities": {
+        "frequency": [
+          0.42774566,
+          0.2495183,
+          0.32273603
+        ],
+        "elo": [
+          0.7639258,
+          0.17203284,
+          0.06404135
+        ],
+        "poisson": [
+          0.83019606,
+          0.10437466,
+          0.06542928
+        ]
+      },
+      "status": "model_available"
+    }
+  ],
   "sources": [
     {
       "url": "https://api.openligadb.de/getmatchdata/bl1/2023",
