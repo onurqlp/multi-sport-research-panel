@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-18T14:58:05.294666+00:00",
-  "local_date": "2026-12-18",
+  "generated_at": "2026-12-19T14:04:52.890200+00:00",
+  "local_date": "2026-12-19",
   "scope": "sporting outcome probabilities; no odds or betting recommendations",
   "license": "ODbL-1.0",
   "attribution": "Data from OpenLigaDB (www.openligadb.de), licensed under ODbL 1.0",
   "leagues": [
     {
       "league": "Bundesliga",
-      "last_result": "2026-12-13",
-      "history_games": 1035,
+      "last_result": "2026-12-18",
+      "history_games": 1036,
       "model_status": "available",
       "validation": {
         "frequency": {
@@ -30,12 +30,12 @@
           "accuracy": 0.5490196078431373
         }
       },
-      "upcoming": 1
+      "upcoming": 5
     },
     {
       "league": "2. Bundesliga",
-      "last_result": "2026-12-13",
-      "history_games": 1053,
+      "last_result": "2026-12-18",
+      "history_games": 1055,
       "model_status": "available",
       "validation": {
         "frequency": {
@@ -57,7 +57,7 @@
           "accuracy": 0.43137254901960786
         }
       },
-      "upcoming": 2
+      "upcoming": 1
     },
     {
       "league": "Premier League",
@@ -65,81 +65,192 @@
       "history_games": 149,
       "model_status": "insufficient_history_or_stale",
       "validation": {},
-      "upcoming": 0
+      "upcoming": 4
     }
   ],
   "matches": [
     {
-      "id": "83760",
-      "league": "2. Bundesliga",
-      "home": "1. FC Nürnberg",
-      "away": "VfL Osnabrück",
-      "kickoff_utc": "2026-12-18T17:30:00+00:00",
-      "probabilities": {
-        "frequency": [
-          0.44602273,
-          0.25473485,
-          0.29924242
-        ],
-        "elo": [
-          0.57876935,
-          0.24699122,
-          0.17423943
-        ],
-        "poisson": [
-          0.61728375,
-          0.20853812,
-          0.17417814
-        ]
-      },
-      "status": "model_available"
-    },
-    {
-      "id": "83766",
-      "league": "2. Bundesliga",
-      "home": "Energie Cottbus",
-      "away": "Holstein Kiel",
-      "kickoff_utc": "2026-12-18T17:30:00+00:00",
-      "probabilities": {
-        "frequency": [
-          0.44602273,
-          0.25473485,
-          0.29924242
-        ],
-        "elo": [
-          0.3848036,
-          0.27953027,
-          0.33566612
-        ],
-        "poisson": [
-          0.31978263,
-          0.24026238,
-          0.439955
-        ]
-      },
-      "status": "model_available"
-    },
-    {
-      "id": "83273",
+      "id": "83275",
       "league": "Bundesliga",
-      "home": "FC Bayern München",
-      "away": "SV Werder Bremen",
-      "kickoff_utc": "2026-12-18T19:30:00+00:00",
+      "home": "Bayer 04 Leverkusen",
+      "away": "Eintracht Frankfurt",
+      "kickoff_utc": "2026-12-19T14:30:00+00:00",
       "probabilities": {
         "frequency": [
-          0.42774566,
-          0.2495183,
-          0.32273603
+          0.42829644,
+          0.24927815,
+          0.32242541
         ],
         "elo": [
-          0.7639258,
-          0.17203284,
-          0.06404135
+          0.59549471,
+          0.24197217,
+          0.16253312
         ],
         "poisson": [
-          0.83019606,
-          0.10437466,
-          0.06542928
+          0.65690723,
+          0.17901511,
+          0.16407766
+        ]
+      },
+      "status": "model_available"
+    },
+    {
+      "id": "83277",
+      "league": "Bundesliga",
+      "home": "FC Augsburg",
+      "away": "SC Paderborn 07",
+      "kickoff_utc": "2026-12-19T14:30:00+00:00",
+      "probabilities": {
+        "frequency": [
+          0.42829644,
+          0.24927815,
+          0.32242541
+        ],
+        "elo": [
+          0.45364621,
+          0.27359307,
+          0.27276072
+        ],
+        "poisson": [
+          0.42043254,
+          0.24478565,
+          0.33478182
+        ]
+      },
+      "status": "model_available"
+    },
+    {
+      "id": "83278",
+      "league": "Bundesliga",
+      "home": "1. FSV Mainz 05",
+      "away": "1. FC Köln",
+      "kickoff_utc": "2026-12-19T14:30:00+00:00",
+      "probabilities": {
+        "frequency": [
+          0.42829644,
+          0.24927815,
+          0.32242541
+        ],
+        "elo": [
+          0.51312889,
+          0.26338614,
+          0.22348496
+        ],
+        "poisson": [
+          0.52148099,
+          0.24078954,
+          0.23772946
+        ]
+      },
+      "status": "model_available"
+    },
+    {
+      "id": "83281",
+      "league": "Bundesliga",
+      "home": "SV 07 Elversberg",
+      "away": "Hamburger SV",
+      "kickoff_utc": "2026-12-19T14:30:00+00:00",
+      "probabilities": {
+        "frequency": [
+          0.42829644,
+          0.24927815,
+          0.32242541
+        ],
+        "elo": [
+          0.47596779,
+          0.27029434,
+          0.25373787
+        ],
+        "poisson": [
+          0.57631462,
+          0.20456804,
+          0.21911734
+        ]
+      },
+      "status": "model_available"
+    },
+    {
+      "id": "86679",
+      "league": "Premier League",
+      "home": "AFC Bournemouth",
+      "away": "Coventry City",
+      "kickoff_utc": "2026-12-19T15:00:00+00:00",
+      "probabilities": null,
+      "status": "insufficient_history"
+    },
+    {
+      "id": "86684",
+      "league": "Premier League",
+      "home": "Leeds United",
+      "away": "Fulham FC",
+      "kickoff_utc": "2026-12-19T15:00:00+00:00",
+      "probabilities": null,
+      "status": "insufficient_history"
+    },
+    {
+      "id": "86686",
+      "league": "Premier League",
+      "home": "Manchester City",
+      "away": "Hull City",
+      "kickoff_utc": "2026-12-19T15:00:00+00:00",
+      "probabilities": null,
+      "status": "insufficient_history"
+    },
+    {
+      "id": "83274",
+      "league": "Bundesliga",
+      "home": "RB Leipzig",
+      "away": "Borussia Dortmund",
+      "kickoff_utc": "2026-12-19T17:30:00+00:00",
+      "probabilities": {
+        "frequency": [
+          0.42829644,
+          0.24927815,
+          0.32242541
+        ],
+        "elo": [
+          0.30747971,
+          0.27775648,
+          0.41476381
+        ],
+        "poisson": [
+          0.41551095,
+          0.232616,
+          0.35187305
+        ]
+      },
+      "status": "model_available"
+    },
+    {
+      "id": "86685",
+      "league": "Premier League",
+      "home": "FC Liverpool",
+      "away": "Tottenham Hotspur FC",
+      "kickoff_utc": "2026-12-19T17:30:00+00:00",
+      "probabilities": null,
+      "status": "insufficient_history"
+    },
+    {
+      "id": "83762",
+      "league": "2. Bundesliga",
+      "home": "VfL Bochum",
+      "away": "1. FC Magdeburg",
+      "kickoff_utc": "2026-12-19T19:30:00+00:00",
+      "probabilities": {
+        "frequency": [
+          0.44612476,
+          0.25519849,
+          0.29867675
+        ],
+        "elo": [
+          0.40208139,
+          0.27866411,
+          0.3192545
+        ],
+        "poisson": [
+          0.4453776,
+          0.24191015,
+          0.31271226
         ]
       },
       "status": "model_available"
@@ -166,7 +277,7 @@
     },
     {
       "url": "https://api.openligadb.de/getmatchdata/bl1/2026",
-      "sha256": "1208c4d0495b37664233b93f884262edbc3a023a6d89617e7007f41605f55a08",
+      "sha256": "d2bf3287e234c8cfb1c5dad44bebfc4f4b4eb18e01119792aa891337830cd533",
       "records": 306,
       "license": "ODbL-1.0"
     },
@@ -190,7 +301,7 @@
     },
     {
       "url": "https://api.openligadb.de/getmatchdata/bl2/2026",
-      "sha256": "281fe0534e6bb15ad47ba8778b2884378c06a14fc669fa55f0fffc0edaaa7645",
+      "sha256": "cfc6794bc36cd8287e644d6b1f95422a419cb1431be60002fbb3837c7d8855aa",
       "records": 306,
       "license": "ODbL-1.0"
     },
