@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-20T14:27:17.276731+00:00",
-  "local_date": "2026-12-20",
+  "generated_at": "2026-12-21T17:51:48.608923+00:00",
+  "local_date": "2026-12-21",
   "scope": "sporting outcome probabilities; no odds or betting recommendations",
   "license": "ODbL-1.0",
   "attribution": "Data from OpenLigaDB (www.openligadb.de), licensed under ODbL 1.0",
   "leagues": [
     {
       "league": "Bundesliga",
-      "last_result": "2026-12-19",
-      "history_games": 1041,
+      "last_result": "2026-12-20",
+      "history_games": 1044,
       "model_status": "available",
       "validation": {
         "frequency": {
@@ -30,12 +30,12 @@
           "accuracy": 0.5490196078431373
         }
       },
-      "upcoming": 3
+      "upcoming": 0
     },
     {
       "league": "2. Bundesliga",
-      "last_result": "2026-12-19",
-      "history_games": 1059,
+      "last_result": "2026-12-20",
+      "history_games": 1062,
       "model_status": "available",
       "validation": {
         "frequency": {
@@ -61,8 +61,8 @@
     },
     {
       "league": "Premier League",
-      "last_result": "2026-12-19",
-      "history_games": 150,
+      "last_result": "2026-12-20",
+      "history_games": 159,
       "model_status": "insufficient_history_or_stale",
       "validation": {},
       "upcoming": 1
@@ -70,88 +70,13 @@
   ],
   "matches": [
     {
-      "id": "83276",
-      "league": "Bundesliga",
-      "home": "SC Freiburg",
-      "away": "VfB Stuttgart",
-      "kickoff_utc": "2026-12-20T14:30:00+00:00",
-      "probabilities": {
-        "frequency": [
-          0.42911877,
-          0.25,
-          0.32088123
-        ],
-        "elo": [
-          0.4238782,
-          0.27696527,
-          0.29915653
-        ],
-        "poisson": [
-          0.32693391,
-          0.22943292,
-          0.44363317
-        ]
-      },
-      "status": "model_available"
-    },
-    {
-      "id": "83279",
-      "league": "Bundesliga",
-      "home": "1. FC Union Berlin",
-      "away": "TSG Hoffenheim",
-      "kickoff_utc": "2026-12-20T16:30:00+00:00",
-      "probabilities": {
-        "frequency": [
-          0.42911877,
-          0.25,
-          0.32088123
-        ],
-        "elo": [
-          0.28812437,
-          0.27571903,
-          0.4361566
-        ],
-        "poisson": [
-          0.32347434,
-          0.24004301,
-          0.43648265
-        ]
-      },
-      "status": "model_available"
-    },
-    {
-      "id": "86680",
+      "id": "86683",
       "league": "Premier League",
-      "home": "FC Arsenal",
-      "away": "Manchester United FC",
-      "kickoff_utc": "2026-12-20T16:30:00+00:00",
+      "home": "Chelsea FC",
+      "away": "Aston Villa",
+      "kickoff_utc": "2026-12-21T20:00:00+00:00",
       "probabilities": null,
       "status": "insufficient_history"
-    },
-    {
-      "id": "83280",
-      "league": "Bundesliga",
-      "home": "FC Schalke 04",
-      "away": "Borussia Mönchengladbach",
-      "kickoff_utc": "2026-12-20T18:30:00+00:00",
-      "probabilities": {
-        "frequency": [
-          0.42911877,
-          0.25,
-          0.32088123
-        ],
-        "elo": [
-          0.49348315,
-          0.26725602,
-          0.23926083
-        ],
-        "poisson": [
-          0.37350398,
-          0.25789378,
-          0.36860224
-        ]
-      },
-      "status": "model_available"
     }
   ],
   "sources": [
@@ -175,7 +100,7 @@
     },
     {
       "url": "https://api.openligadb.de/getmatchdata/bl1/2026",
-      "sha256": "f0887e90ab722146652c08c72131bedc60a62e4b0027ae3f0d6f45f1a43b37d3",
+      "sha256": "d5a540cd08dedc7baea32afec4cc92c6cfd5e0dd6aff07e14a0252851f45a01c",
       "records": 306,
       "license": "ODbL-1.0"
     },
@@ -199,13 +124,13 @@
     },
     {
       "url": "https://api.openligadb.de/getmatchdata/bl2/2026",
-      "sha256": "4388e48f1ce39b1f4fa57c8ebc27057e3f0b8f098ce047d6d98a540514ce379c",
+      "sha256": "157724918de75f0f69e397744c8034470645f0985f2945713297bb55d953dfcf",
       "records": 306,
       "license": "ODbL-1.0"
     },
     {
       "url": "https://api.openligadb.de/getmatchdata/pl/2026",
-      "sha256": "ab5475165e996b2e734da01617344b14a70bb6490e2d3d72e5959d1a2d460319",
+      "sha256": "c3e5ad96343774ef57c49868c63f0540e834091eafad3bf6682eb8e288d7d0f5",
       "records": 380,
       "license": "ODbL-1.0"
     }
