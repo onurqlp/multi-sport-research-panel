@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-21T17:51:48.608923+00:00",
-  "local_date": "2026-12-21",
+  "generated_at": "2026-12-22T15:49:58.428712+00:00",
+  "local_date": "2026-12-22",
   "scope": "sporting outcome probabilities; no odds or betting recommendations",
   "license": "ODbL-1.0",
   "attribution": "Data from OpenLigaDB (www.openligadb.de), licensed under ODbL 1.0",
@@ -65,20 +65,10 @@
       "history_games": 159,
       "model_status": "insufficient_history_or_stale",
       "validation": {},
-      "upcoming": 1
+      "upcoming": 0
     }
   ],
-  "matches": [
-    {
-      "id": "86683",
-      "league": "Premier League",
-      "home": "Chelsea FC",
-      "away": "Aston Villa",
-      "kickoff_utc": "2026-12-21T20:00:00+00:00",
-      "probabilities": null,
-      "status": "insufficient_history"
-    }
-  ],
+  "matches": [],
   "sources": [
     {
       "url": "https://api.openligadb.de/getmatchdata/bl1/2023",
