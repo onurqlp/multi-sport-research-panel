@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-22T15:49:58.428712+00:00",
-  "local_date": "2026-12-22",
+  "generated_at": "2026-12-23T15:45:29.656826+00:00",
+  "local_date": "2026-12-23",
   "scope": "sporting outcome probabilities; no odds or betting recommendations",
   "license": "ODbL-1.0",
   "attribution": "Data from OpenLigaDB (www.openligadb.de), licensed under ODbL 1.0",
@@ -120,7 +120,7 @@
     },
     {
       "url": "https://api.openligadb.de/getmatchdata/pl/2026",
-      "sha256": "c3e5ad96343774ef57c49868c63f0540e834091eafad3bf6682eb8e288d7d0f5",
+      "sha256": "ad781bb78814442552c03c409e1e04c99fed34b0960221ae02ea26afcd4b6eeb",
       "records": 380,
       "license": "ODbL-1.0"
     }
