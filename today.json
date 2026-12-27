@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-26T14:52:26.924610+00:00",
-  "local_date": "2026-12-26",
+  "generated_at": "2026-12-27T15:17:06.474349+00:00",
+  "local_date": "2026-12-27",
   "scope": "sporting outcome probabilities; no odds or betting recommendations",
   "license": "ODbL-1.0",
   "attribution": "Data from OpenLigaDB (www.openligadb.de), licensed under ODbL 1.0",
@@ -61,65 +61,29 @@
     },
     {
       "league": "Premier League",
-      "last_result": "2026-12-21",
-      "history_games": 160,
+      "last_result": "2026-12-26",
+      "history_games": 167,
       "model_status": "insufficient_history_or_stale",
       "validation": {},
-      "upcoming": 6
+      "upcoming": 2
     }
   ],
   "matches": [
     {
-      "id": "86692",
+      "id": "86696",
       "league": "Premier League",
-      "home": "Everton FC",
-      "away": "Sunderland",
-      "kickoff_utc": "2026-12-26T15:00:00+00:00",
+      "home": "Manchester United FC",
+      "away": "Nottingham Forest",
+      "kickoff_utc": "2026-12-27T16:30:00+00:00",
       "probabilities": null,
       "status": "insufficient_history"
     },
     {
-      "id": "86693",
+      "id": "86691",
       "league": "Premier League",
-      "home": "Fulham FC",
-      "away": "Brighton & Hove Albion",
-      "kickoff_utc": "2026-12-26T15:00:00+00:00",
-      "probabilities": null,
-      "status": "insufficient_history"
-    },
-    {
-      "id": "86695",
-      "league": "Premier League",
-      "home": "Ipswich Town",
-      "away": "Brentford F.C.",
-      "kickoff_utc": "2026-12-26T15:00:00+00:00",
-      "probabilities": null,
-      "status": "insufficient_history"
-    },
-    {
-      "id": "86698",
-      "league": "Premier League",
-      "home": "Tottenham Hotspur FC",
-      "away": "AFC Bournemouth",
-      "kickoff_utc": "2026-12-26T15:00:00+00:00",
-      "probabilities": null,
-      "status": "insufficient_history"
-    },
-    {
-      "id": "86694",
-      "league": "Premier League",
-      "home": "Hull City",
-      "away": "FC Liverpool",
-      "kickoff_utc": "2026-12-26T17:30:00+00:00",
-      "probabilities": null,
-      "status": "insufficient_history"
-    },
-    {
-      "id": "86697",
-      "league": "Premier League",
-      "home": "Newcastle United FC",
-      "away": "Manchester City",
-      "kickoff_utc": "2026-12-26T20:00:00+00:00",
+      "home": "Crystal Palace FC",
+      "away": "FC Arsenal",
+      "kickoff_utc": "2026-12-27T19:00:00+00:00",
       "probabilities": null,
       "status": "insufficient_history"
     }
@@ -175,7 +139,7 @@
     },
     {
       "url": "https://api.openligadb.de/getmatchdata/pl/2026",
-      "sha256": "125d92ea69833e6d6fb9922a45cd9900216b817e93a5f4bdc9f2404bf582f04c",
+      "sha256": "c193fbe2574cda61189ce53b8b32ed785b8dcec9e2f32b509e9521986282f83c",
       "records": 380,
       "license": "ODbL-1.0"
     }
